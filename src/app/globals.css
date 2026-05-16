@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-medic-dark: #050a15;
+  --color-medic-navy: #0b132b;
+  --color-medic-blue: #1c2541;
+  --color-medic-cyan: #00d2ff;
+  --color-medic-light: #3a506b;
+  
+  --color-background: var(--color-medic-dark);
+  --color-foreground: #ffffff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-medic-dark);
+  color: #ffffff;
+  font-family: var(--font-geist-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: rgba(11, 19, 43, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(58, 80, 107, 0.4);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+.glow-border {
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+}
+
+.glow-border:hover {
+  border: 1px solid rgba(0, 210, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-medic-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-medic-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-medic-cyan);
+}
