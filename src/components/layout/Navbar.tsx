@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X, Activity } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,12 +48,12 @@ export default function Navbar() {
             <Link href="/dashboard" className="text-gray-300 hover:text-[#00d2ff] transition-colors text-sm font-medium">Dashboard</Link>
             <Link href="/about" className="text-gray-300 hover:text-[#00d2ff] transition-colors text-sm font-medium">About</Link>
             <Link href="/contact" className="text-gray-300 hover:text-[#00d2ff] transition-colors text-sm font-medium">Contact</Link>
-            <Link
-              href="/contact"
+            <button
+              onClick={() => toast.success("Request sent! Our team will contact you shortly.")}
               className="px-5 py-2 rounded-md bg-[#0b132b] border border-[#00d2ff]/50 text-[#00d2ff] hover:bg-[#00d2ff]/10 transition-all font-medium glow-border"
             >
               Request Demo
-            </Link>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -65,6 +66,37 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+        
+        {/* Live Data Ticker */}
+        <div className="hidden md:flex mt-3 py-1 border-t border-[#3a506b]/20 items-center overflow-hidden">
+          <div className="flex items-center gap-2 px-3 border-r border-[#3a506b]/30 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            <span className="text-[10px] font-mono text-gray-500 uppercase tracking-tighter">Live Feeds</span>
+          </div>
+          <div className="flex gap-8 px-4 animate-[marquee_20s_linear_infinite] whitespace-nowrap">
+            {[
+              { tag: "RO_PUMP_1", val: "145.2 m3/h" },
+              { tag: "TANK_LEVEL", val: "84.2%" },
+              { tag: "COND_OUT", val: "1.12 uS/cm" },
+              { tag: "PRESS_FEED", val: "4.82 bar" },
+              { tag: "EDI_VOLT", val: "42.5 V" },
+              { tag: "UV_INTENSITY", val: "98%" },
+              { tag: "FLOW_TOTAL", val: "14502 m3" },
+              { tag: "TEMP_FEED", val: "24.5 C" },
+            ].map((feed, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-gray-400">{feed.tag}:</span>
+                <span className="text-[10px] font-mono text-[#00d2ff] font-bold">{feed.val}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <style jsx>{`
+          @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+        `}</style>
       </div>
 
       {/* Mobile Menu */}

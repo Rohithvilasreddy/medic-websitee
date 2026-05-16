@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, Linkedin, Mail, Phone } from "lucide-react";
+import { Activity, Mail, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-[#00d2ff] transition-colors">
-                <Linkedin size={20} />
+                <Activity size={20} />
               </a>
               <a href="mailto:contact@medic-ai.com" className="text-gray-400 hover:text-[#00d2ff] transition-colors">
                 <Mail size={20} />
